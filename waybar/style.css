@@ -1,0 +1,133 @@
+/* Fallback colors */
+@define-color background rgba(18, 18, 24, 0.35);
+@define-color foreground #cdd6f4;
+@define-color foreground-alt #a6adc8;
+@define-color accent #89b4fa;
+@define-color urgent #f38ba8;
+
+/* Pywal colors.
+   Keep this enabled if you use pywal.
+   If Waybar fails because pywal has not generated colors yet, comment this line. */
+@import url("../../.cache/wal/colors-waybar.css");
+
+* {
+  border: none;
+  border-radius: 0;
+  font-family: "JetBrainsMono Nerd Font", "JetBrains Mono", monospace;
+  font-size: 13px;
+  min-height: 0;
+}
+
+window#waybar {
+  background: transparent;
+  color: @foreground;
+}
+
+.modules-left,
+.modules-center,
+.modules-right {
+  background: alpha(@background, 0.55);
+  border: 1px solid alpha(@foreground, 0.08);
+  border-radius: 10px;
+  padding: 4px 8px;
+}
+
+#workspaces {
+  background: transparent;
+}
+
+#workspaces button {
+  color: alpha(@foreground, 0.45);
+  background: transparent;
+  padding: 3px 12px 3px 9px;
+  margin: 0 2px;
+  border-radius: 12px;
+  transition: all 0.2s ease;
+}
+
+#workspaces button.active {
+  color: @background;
+  background: @color4;
+  padding: 3px 12px 3px 9px;
+  transition: all 0.2s ease;
+}
+
+#workspaces button:hover {
+  color: @foreground;
+  background: alpha(@foreground, 0.12);
+}
+
+#workspaces button.urgent {
+  color: @background;
+  background: @urgent;
+}
+
+#clock,
+#network,
+#pulseaudio,
+#battery,
+#tray,
+#language {
+  color: @foreground;
+  background: transparent;
+  padding: 3px 3px;
+  margin: 0 2px;
+  border-radius: 12px;
+}
+
+#language {
+  color: @color2;
+  font-weight: 600;
+}
+
+#clock {
+  color: @color6;
+  font-weight: 600;
+}
+
+#network {
+  color: @color4;
+}
+
+#network.disconnected {
+  color: @urgent;
+}
+
+#pulseaudio {
+  color: @color5;
+}
+
+#pulseaudio.muted {
+  color: @foreground-alt;
+}
+
+/* При наведении слегка увеличиваем */
+/* #battery:hover {
+    font-size: 16px; 
+} */
+
+/* Когда идет зарядка */
+#battery.charging, #battery.plugged {
+    color: #f9e2af; /* Желтый/теплый цвет */
+}
+
+/* Предупреждение (меньше 30%) */
+#battery.warning:not(.charging) {
+    color: #fab387; /* Оранжевый */
+}
+
+/* Критический уровень (меньше 15%) — заставим её мигать */
+#battery.critical:not(.charging) {
+    color: #f38ba8; /* Красный */
+    animation-name: blink;
+    animation-duration: 1s;
+    animation-timing-function: linear;
+    animation-iteration-count: infinite;
+    animation-direction: alternate;
+}
+
+@keyframes blink {
+    to {
+        color: @background;
+    }
+}
